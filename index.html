@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Eskrim Spor Kulübü</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0a0f1f;
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: #000814;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* HAMBURGER */
+.hamburger {
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* MENU */
+.menu {
+  display: none;
+  flex-direction: column;
+  background: #001233;
+}
+
+.menu a {
+  padding: 15px;
+  text-decoration: none;
+  color: white;
+  border-bottom: 1px solid #333;
+}
+
+/* SLIDER */
+.slider img {
+  width: 100%;
+  display: none;
+}
+
+.slider img.active {
+  display: block;
+}
+
+/* SECTIONS */
+section {
+  padding: 20px;
+  scroll-margin-top: 80px;
+}
+
+.card {
+  background: #001845;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">m.jpg</div>
+  <div class="hamburger" onclick="menuAc()">☰</div>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#antrenorler">Antrenörler</a>
+  <a href="#sporcular">Sporcu Kadrosu</a>
+  <a href="#kupalar">Kupalar</a>
+  <a href="tel:05551234567">Bize Ulaşın</a>
+</div>
+
+<!-- SLIDER -->
+<div class="slider">
+  <img src="foto1.jpg" class="active">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+  <img src="foto4.jpg">
+  <img src="foto5.jpg">
+  <img src="foto6.jpg">
+  <img src="foto7.jpg">
+  <img src="foto8.jpg">
+  <img src="foto9.jpg">
+</div>
+
+<section>
+  <h2>Focus Screen</h2>
+  <p>
+    Yıldırım Hoca liderliğinde kulübümüz disiplin, güç ve takım ruhu üzerine kuruludur.
+  </p>
+</section>
+
+<section id="antrenorler">
+  <h2>Antrenörler</h2>
+  <div class="card">Yıldırım Hoca – Başantrenör</div>
+  <div class="card">Ege Hoca Yardımcı Antrenör</div>
+  <div class="card">Efe Hoca Yardımcı Antrenör</div>
+</section>
+
+<section id="sporcular">
+  <h2>Sporcu Kadrosu</h2>
+
+  <div class="card">
+    <img src="sporcu1.jpg">
+    <p>Ahmet Çınar Aksoy 1</p>
+  </div>
+
+  <div class="card">
+    <img src="sporcu2.jpg">
+    <p>Ata Mustafa Karasu</p>
+  </div>
+
+ <div class="card">
+    <img src="sporcu3.jpg">
+    <p>Mustafa Ali Kumruoğlu</p>
+  </div>
+
+ <div class="card">
+    <img src="sporcu4.jpg">
+    <p>Deniz Civan Aksu</p>
+  </div>
+
+
+
+</section>
+
+<section id="kupalar">
+  <h2>Kupalarımız</h2>
+  <div class="card">🏆 İl Şampiyonluğu</div>
+  <div class="card">🏆 Bölge Kupası</div>
+</section>
+
+<script>
+function menuAc() {
+  const menu = document.getElementById("menu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+
+/* SLIDER */
+let index = 0;
+const slides = document.querySelectorAll(".slider img");
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 3000);
+</script>
+
+</body>
+</html>
